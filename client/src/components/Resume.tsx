@@ -268,7 +268,7 @@ export default function Resume() {
                       <p className="text-sm font-semibold text-primary">Frontend Developer & SEO Executive</p>
                     </div>
                     <div className="text-right mt-1 sm:mt-0">
-                      <span className="text-xs font-semibold px-2.5 py-1 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-md">05/2026 – Present</span>
+                      <span className="text-xs font-semibold px-2.5 py-1 bg-muted text-muted-foreground rounded-md">05/2026 – 08/2026</span>
                       <p className="text-xs text-muted-foreground mt-0.5">Jaipur, Rajasthan</p>
                     </div>
                   </div>

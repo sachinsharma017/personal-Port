@@ -32,7 +32,7 @@ const experiences: Job[] = [
     company: 'Angara E-commerce Pvt. Ltd.',
     location: 'Jaipur, Rajasthan',
     role: 'Frontend Developer & SEO Executive',
-    duration: 'May 2026 - Present',
+    duration: 'May 2026 - Aug 2026',
     points: [
       'Developed highly responsive and user-friendly frontend interfaces using JavaScript, HTML5, and React.js, ensuring clean and scalable code for high-traffic e-commerce environments.',
       'Integrated headless CMS (Builder.io) with Next.js, streamlining content management and enabling landing page deployment 40% faster.',

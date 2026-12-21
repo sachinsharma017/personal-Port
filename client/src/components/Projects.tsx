@@ -228,7 +228,7 @@ export default function Projects() {
             >
               {/* Project Media Header / Carousel (Video + Images) */}
               {mediaItems.length > 0 ? (
-                <div className="relative aspect-video w-full overflow-hidden bg-muted border-b border-border/40 group/carousel">
+                <div className="relative z-10 aspect-video w-full overflow-hidden bg-muted border-b border-border/40 group/carousel">
                   {isActiveVideo ? (
                     <>
                       <video
@@ -321,7 +321,7 @@ export default function Projects() {
                   )}
                 </div>
               ) : project.image ? (
-                <div className="relative aspect-video w-full overflow-hidden bg-muted border-b border-border/40">
+                <div className="relative z-10 aspect-video w-full overflow-hidden bg-muted border-b border-border/40">
                   <img
                     src={project.image}
                     alt={project.title}
@@ -332,7 +332,7 @@ export default function Projects() {
 
               {/* Gradient Background */}
               <div
-                className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}
+                className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${project.color} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}
               />
 
               {/* Content */}

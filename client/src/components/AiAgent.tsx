@@ -243,7 +243,7 @@ export default function AiAgent() {
           `  *Orange Designer (Pure Vanya), Jaipur* (Sep 2026 – Present)\n` +
           `  • Built & manage [purevanya.com](https://purevanya.com) (Shopify OS 2.0 / Minimog) for handcrafted women's ethnic wear (15+ collections, 68+ products), Judge.me reviews, WhatsApp integration, JSON-LD schema & Style Guide blog.\n\n` +
           `2️⃣ **Frontend Developer & SEO Executive**\n` +
-          `  *Angara E-commerce Pvt. Ltd., Jaipur* (May 2026 – Present)\n` +
+          `  *Angara E-commerce Pvt. Ltd., Jaipur* (May 2026 – Aug 2026)\n` +
           `  • React/Next.js frontend development, Builder.io CMS integration (40% faster landing page launches), Core Web Vitals performance (+25%), organic traffic surge (+15%).\n\n` +
           `3️⃣ **Project-Based Developer**\n` +
           `  *AI and Cloud Computing* (Aug 2025 – Nov 2025)\n` +
@@ -393,7 +393,7 @@ export default function AiAgent() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
               </span>
-              <span>Ask AI about **Sachin & ApexSEO**</span>
+              <span>Ask AI about <strong>Sachin &amp; Projects</strong></span>
               <X
                 className="w-3.5 h-3.5 text-muted-foreground hover:text-foreground transition-colors ml-1"
                 onClick={(e) => {
