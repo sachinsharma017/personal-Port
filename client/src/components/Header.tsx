@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { Bot, Sparkles } from 'lucide-react';
+import { openAiAgentGlobal } from './AiAgent';
 
 /**
  * Header Component
@@ -27,6 +29,7 @@ export default function Header() {
     { label: 'Experience', href: '#experience' },
     { label: 'Skills', href: '#skills' },
     { label: 'Projects', href: '#projects' },
+    { label: 'Resume', href: '#resume' },
     { label: 'Contact', href: '#contact' },
   ];
 
@@ -44,11 +47,12 @@ export default function Header() {
       <div className="container flex items-center justify-between h-16 md:h-20">
         {/* Logo */}
         <motion.div
-          className="flex items-center gap-2"
+          className="flex items-center gap-2 cursor-pointer"
           whileHover={{ scale: 1.05 }}
           transition={{ duration: 0.2 }}
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         >
-          <div className="w-8 h-8 md:w-10 md:h-10 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center">
+          <div className="w-8 h-8 md:w-10 md:h-10 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center shadow-md">
             <span className="text-white font-bold text-sm md:text-base">S</span>
           </div>
           <span className="font-bold text-lg md:text-xl text-foreground hidden sm:inline">
@@ -73,18 +77,31 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* CTA Button */}
-        <motion.a
-          href="#contact"
-          className="hidden md:inline-block px-6 py-2 bg-primary text-white rounded-lg font-medium text-sm transition-all duration-200 hover:shadow-soft-lg"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.4 }}
-        >
-          Get in Touch
-        </motion.a>
+        {/* Action Buttons: Ask AI & Get in Touch */}
+        <div className="flex items-center gap-3">
+          <motion.button
+            onClick={openAiAgentGlobal}
+            className="flex items-center gap-1.5 px-3.5 py-1.5 md:px-4 md:py-2 bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10 hover:from-primary/20 hover:to-primary/20 text-primary border border-primary/20 rounded-lg text-xs md:text-sm font-semibold transition-all shadow-xs"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <Bot className="w-4 h-4 text-primary" />
+            <span>Ask AI Agent</span>
+            <Sparkles className="w-3 h-3 text-amber-500" />
+          </motion.button>
+
+          <motion.a
+            href="#contact"
+            className="hidden md:inline-block px-5 py-2 bg-primary text-white rounded-lg font-medium text-sm transition-all duration-200 hover:shadow-soft-lg"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.4 }}
+          >
+            Get in Touch
+          </motion.a>
+        </div>
 
         {/* Mobile Menu Button */}
         <button

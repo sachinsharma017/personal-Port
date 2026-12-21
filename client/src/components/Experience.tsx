@@ -8,10 +8,26 @@ interface Job {
   location: string;
   role: string;
   duration: string;
+  link?: string;
+  linkLabel?: string;
   points: string[];
 }
 
 const experiences: Job[] = [
+  {
+    company: 'Orange Designer (Pure Vanya)',
+    location: 'Jaipur, Rajasthan',
+    role: 'Website Developer',
+    duration: 'Sep 2026 - Present',
+    link: 'https://purevanya.com',
+    linkLabel: 'purevanya.com',
+    points: [
+      'Built and manage the Pure Vanya D2C e-commerce website (purevanya.com) for handcrafted women’s ethnic wear — including kurta sets, suit sets, sharara sets, co-ord sets, and muslin shirts — using Shopify (OS 2.0 / Minimog theme).',
+      'Structured the catalog across 15+ collections (68+ products) with occasion edits (Festive Wear, Wedding Favourites, Bestsellers) and price-tier filters (Under ₹2,000–₹7,500), plus mega-menu navigation, smart search, and product filtering.',
+      'Implemented shopping and conversion features including a slide-out cart drawer, quick-view, wishlist, product compare, Influencer Closet, Judge.me reviews, FAQ section, WhatsApp integration, and COD/UPI checkout messaging.',
+      'Set up technical SEO and content foundations including meta/Open Graph tags, JSON-LD structured data (Organization, WebSite, SearchAction), gtag/pixel tracking, policy pages, and the Pure Vanya Style Guide blog.'
+    ]
+  },
   {
     company: 'Angara E-commerce Pvt. Ltd.',
     location: 'Jaipur, Rajasthan',
@@ -125,8 +141,18 @@ export default function Experience() {
                   <h3 className="text-lg md:text-xl font-bold text-foreground group-hover:text-primary transition-colors">
                     {job.role}
                   </h3>
-                  <div className="flex items-center gap-2 text-sm text-accent font-semibold mt-1">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-accent font-semibold mt-1">
                     <span>{job.company}</span>
+                    {job.link && (
+                      <a
+                        href={job.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-medium text-primary underline underline-offset-2 hover:opacity-80 transition-opacity"
+                      >
+                        {job.linkLabel || job.link} ↗
+                      </a>
+                    )}
                   </div>
                 </div>
                 

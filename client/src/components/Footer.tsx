@@ -80,9 +80,8 @@ export default function Footer() {
             <h4 className="font-semibold text-foreground mb-4">Resources</h4>
             <ul className="space-y-2">
               {[
-                { label: 'GitHub', href: '#' },
-                { label: 'LinkedIn', href: '#' },
-                { label: 'Twitter', href: '#' },
+                { label: 'LinkedIn', href: 'https://www.linkedin.com/in/sachin-s-56371b27b/' },
+                { label: 'GitHub', href: 'https://github.com/sachinsharma017' },
               ].map((link) => (
                 <li key={link.label}>
                   <a
@@ -106,11 +105,7 @@ export default function Footer() {
           className="flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground"
         >
           <p>
-            &copy; {currentYear} Portfolio. All rights reserved.
-          </p>
-          <p>
-            Designed and built with{' '}
-            <span className="text-accent">♥</span> using React & Three.js
+            &copy; {currentYear} Sachin Sharma. All rights reserved.
           </p>
         </motion.div>
       </motion.div>

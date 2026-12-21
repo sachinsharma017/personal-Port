@@ -1,0 +1,353 @@
+%---- Required Packages and Functions ----
+
+\documentclass[a4paper,11pt]{article}
+\usepackage{latexsym}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{ragged2e}
+\usepackage[empty]{fullpage}
+\usepackage{wrapfig}
+\usepackage{lipsum}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{geometry}
+\usepackage{marvosym}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{cfr-lm}
+\usepackage[T1]{fontenc}
+\setlength{\footskip}{4.08003pt} 
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\geometry{left=1.0cm, top=1cm, right=1cm, bottom=1cm}
+% Adjust margins
+%\addtolength{\oddsidemargin}{-0.5in}
+%\addtolength{\evensidemargin}{-0.5in}
+%\addtolength{\textwidth}{1in}
+\usepackage[most]{tcolorbox}
+\tcbset{
+	frame code={}
+	center title,
+	left=0pt,
+	right=0pt,
+	top=0pt,
+	bottom=0pt,
+	colback=gray!20,
+	colframe=white,
+	width=\dimexpr\textwidth\relax,
+	enlarge left by=-2mm,
+	boxsep=4pt,
+	arc=0pt,outer arc=0pt,
+}
+
+\urlstyle{same}
+
+\raggedright
+\setlength{\footskip}{4.08003pt}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item{
+    \textbf{#1}{\hspace{0.5mm}#2 \vspace{-0.5mm}}
+  }
+}
+
+\newcommand{\resumePOR}[3]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1}\hspace{0.3mm}#2 & \textit{\small{#3}} 
+    \end{tabular*}
+    \vspace{-2mm}
+}
+
+\newcommand{\resumeSubheading}[4]{
+\vspace{0.5mm}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+        \textbf{#1} & \textit{\footnotesize{#4}} \\
+        \textit{\footnotesize{#3}} &  \footnotesize{#2}\\
+    \end{tabular*}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeProject}[4]{
+\vspace{0.5mm}\item
+    \begin{tabularx}{\linewidth}[t]{@{}L@{\hspace{1em}}r@{}}
+        \textbf{#1} & \textit{\footnotesize{#3}} \\
+        \footnotesize{\textit{#2}} & \footnotesize{#4}
+    \end{tabularx}
+    \vspace{-2.4mm}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+% \renewcommand{\labelitemii}{$\circ$}
+\renewcommand{\labelitemi}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,labelsep=0mm]}
+\newcommand{\resumeHeadingSkillStart}{\begin{itemize}[leftmargin=*,itemsep=1.7mm, rightmargin=2ex]}
+\newcommand{\resumeItemListStart}{\begin{justify}\begin{itemize}[leftmargin=3ex, rightmargin=2ex, noitemsep,labelsep=1.2mm,itemsep=0mm]\small}
+
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{2mm}}
+\newcommand{\resumeHeadingSkillEnd}{\end{itemize}\vspace{-2mm}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\end{justify}\vspace{-2mm}}
+\newcommand{\cvsection}[1]{%
+\vspace{2mm}
+\begin{tcolorbox}
+    \textbf{\large #1}
+\end{tcolorbox}
+    \vspace{-4mm}
+}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}%
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}%
+\newcolumntype{C}{>{\centering\arraybackslash}X}%
+%---- End of Packages and Functions ------
+
+%-------------------------------------------
+%%%%%%  CV STARTS HERE  %%%%%%%%%%%
+%%%%%% DEFINE ELEMENTS HERE %%%%%%%
+\newcommand{\name}{Sachin Sharma} % Your Name
+\newcommand{\phone}{9216593093}
+\newcommand{\emaila}{sharma700sacjjj@gmail.com}
+
+
+
+\begin{document}
+\fontfamily{cmr}\selectfont
+%----------HEADING-----------------
+
+
+\parbox{\dimexpr\linewidth-0.3cm\relax}{
+\begin{tabularx}{\linewidth}{L r} \\
+  \textbf{\Large \name} \\ 
+  {\raisebox{0.0\height}{\footnotesize \faPhone}\ +91-\phone} & \href{https://github.com/sachinsharma017}{\raisebox{0.0\height}{\footnotesize \faGithub}\ {GitHub Profile}}\\
+  \href{mailto:\emaila}{\raisebox{0.0\height}{\footnotesize 
+ \faEnvelope}\ {\emaila}}&\href{https://www.linkedin.com/in/sachin-s-56371b27b/}{\raisebox{0.0\height}{\footnotesize \faLinkedin}\ {LinkedIn Profile}}
+\end{tabularx}
+}
+
+
+
+
+
+%-----------EDUCATION-----------
+\section{\textbf{Education}}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {College of Technology and Engineering Udaipur}{OGPA: 7.16}
+      {Bachelor of Technology (B.Tech) in Computer Science}{2021-2025}
+    \resumeSubheading
+      {NAVJEEVAN ACA SR SEC SCH,NEAR HOUSING BOARD,SIKAR}{Percentage: 75.60}
+      {Board of Secondary Education, Rajasthan}{2020}
+  \resumeSubheading
+      {NAVJEEVAN ACA SR SEC SCH,NEAR HOUSING BOARD,SIKAR}{Percentage: 75}
+      {Board of Secondary Education, Rajasthan}{2018}
+  \resumeSubHeadingListEnd
+\vspace{-5.5mm}
+%
+
+
+
+%-----------EXPERIENCE-----------------
+\section{\textbf{Experience}}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Orange Designer (Pure Vanya)}{Jaipur, Rajasthan}
+      {Website Developer}{09/2026 - Present}
+      \vspace{-2.0mm}
+      \resumeItemListStart
+        \item {Built and manage the \href{https://purevanya.com}{\textbf{Pure Vanya}} D2C e-commerce website (\textbf{purevanya.com}) for handcrafted women's ethnic wear (kurta sets, suit sets, sharara sets, co-ord sets, and muslin shirts) using \textbf{Shopify (OS 2.0 / Minimog theme)}.}
+        \item {Structured the online catalog across \textbf{15+ collections} (68+ products), including occasion-based edits (Festive, Wedding, Bestsellers) and budget filters (Under 2000--7500) with mega-menu navigation, search, and product filtering.}
+        \item {Implemented conversion and shopping UX features including slide-out cart drawer, quick-view, wishlist, \textbf{Influencer Closet}, \textbf{Judge.me} product reviews, FAQ section, \textbf{WhatsApp} integration, and COD/UPI checkout flows.}
+        \item {Built SEO and content foundations with meta/Open Graph tags, \textbf{JSON-LD schema} (\textit{Organization}, \textit{WebSite}, \textit{SearchAction}), analytics/pixel tracking (\textit{gtag}), store policy pages, and the \textbf{Pure Vanya Style Guide} blog.}
+      \resumeItemListEnd
+
+    \vspace{-3.0mm}
+    \resumeSubheading
+      {Angara E-commerce Pvt. Ltd.}{Jaipur, Rajasthan}
+      {Frontend Developer \& SEO Executive}{05/2026 - Present}
+      \vspace{-2.0mm}
+      \resumeItemListStart
+        \item {Developed highly responsive and user-friendly frontend interfaces using JavaScript, HTML5, and React.js, ensuring clean and scalable code for high-traffic e-commerce environments.}
+        \item {Integrated headless CMS (Builder.io) with Next.js, streamlining content management and enabling landing page deployment 40\% faster.}
+        \item {Optimized web performance using code splitting and lazy loading, improving Core Web Vitals and Lighthouse scores by 25\%.}
+        \item {Executed on-page SEO activities and semantic structure improvements, driving a 15\% increase in organic traffic.}
+        \item {Built dynamic features including personalized product recommendations and multi-attribute filtering.}
+      \resumeItemListEnd
+
+    \vspace{-3.0mm}
+    \resumeSubheading
+      {AI and Cloud Computing}{Remote}
+      {Project-Based}{(08/2025–11/2025)}
+      \vspace{-2.0mm}
+      \resumeItemListStart
+        \item {Worked on Artificial Intelligence fundamentals using Python, focusing on data handling and basic AI workflows.}
+        \item {Gained hands-on exposure to cloud computing concepts including cloud storage, deployment basics, and API integration.}
+        \item {Used Cloudinary API to understand cloud-based media storage and real-world cloud application integration.}
+      \resumeItemListEnd
+
+    \vspace{-3.0mm}
+    \resumeSubheading
+      {SkillCraft Technology}{Udaipur}
+      {Web Development Intern}{(08/2024–11/2024)}
+      \vspace{-2.0mm}
+      \resumeItemListStart
+        \item {Developed and maintained web applications using HTML, CSS, JavaScript, and basic backend integration.}
+        \item {Integrated Cloudinary API for image upload and management and used Git/GitHub for project version control.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+\vspace{-5.5mm}
+
+
+
+%-----------PROJECTS-----------------
+\section{\textbf{Personal Projects}}
+\resumeSubHeadingListStart
+
+    \resumeProject
+      {WorkFlow Pro: Task \& Performance Management App} %Project Name
+      {HTML, CSS, JavaScript, Tailwind CSS, Supabase (PostgreSQL, Auth, Storage, Realtime, Edge Functions), Groq LLM, PWA} %Tech Stack
+      {2026} %Event Dates
+      {Solo Project} %Project Type
+
+      \resumeItemListStart
+        \item {Built a mobile-first web app where an owner assigns timed tasks to employees, and employees submit \textbf{Work Done} proof with live \textbf{GPS location} and a \textbf{photo}.}
+        \item {Designed a role-based system (\textbf{Owner} and \textbf{Employee}) with \textbf{Supabase Auth} and \textbf{PostgreSQL Row Level Security}, so each employee sees only their own data. Sensitive actions (approvals, hand-overs) run through server-side functions.}
+        \item {Built approval workflows for \textbf{Not Done} requests and employee-to-employee task hand-overs, with live updates across devices using \textbf{Supabase Realtime}.}
+        \item {Added an \textbf{AI voice command} feature: the owner speaks a task in Hindi or English, a \textbf{Groq LLM} turns it into a structured task, and the owner confirms before assigning.}
+        \item {Built \textbf{AI performance reports} per employee, with the API key kept on the server in a \textbf{Supabase Edge Function}.}
+        \item {Made it an installable \textbf{PWA} with a responsive, app-like UI for phones, and deployed it on \textbf{Netlify}.}
+      \resumeItemListEnd
+
+    \resumeProject
+      {InstaPlus -- Instagram Analytics Dashboard} %Project Name
+      {React.js, Vite, Tailwind CSS, Recharts, Node.js, Express.js, Playwright, Puppeteer, Cheerio, Groq AI, jsPDF, xlsx} %Tech Stack
+      {08/2026 - 09/2026} %Event Dates
+      {Personal Project} %Project Type
+
+      \resumeItemListStart
+        \item {Built a full-stack Instagram analytics dashboard that extracts live metrics (\textbf{Likes, Views, Comments, Shares, Saves, ER\%}) from public Post/Reel URLs, supporting \textbf{bulk extraction of up to 100 URLs} at once.}
+        \item {Engineered a backend scraping pipeline using \textbf{Node.js}, \textbf{Express.js}, Instagram public embed/GraphQL endpoints, \textbf{Playwright}, \textbf{Puppeteer}, and \textbf{Cheerio}, plus an image proxy route for reliable media previews.}
+        \item {Created interactive \textbf{Recharts} dashboards for follower, engagement, reach, content performance, and audience/timing analytics with a full dark-mode UI.}
+        \item {Added head-to-head \textbf{Competitor Comparison} by URL, \textbf{AI Content Ideas} and strategy chat powered by \textbf{Groq LLM} (\textit{llama-3.1-8b-instant}), and \textbf{Excel/PDF} report exports (\textit{xlsx}, \textit{jsPDF}, \textit{html2canvas}).}
+      \resumeItemListEnd
+
+    \resumeProject
+      {ApexSEO -- Free Semrush Alternative SEO Suite} %Project Name
+      {Built a 100\% free, full-featured Semrush alternative SEO \& marketing analytics platform.} %Project Description
+      {01/2026 - 03/2026} %Event Dates
+      {Personal Project} %Project Type
+
+      \resumeItemListStart
+        \item {Engineered a full-featured Semrush alternative SEO suite featuring \textbf{Domain Overview}, \textbf{Keyword Magic Tool}, \textbf{Keyword \& Backlink Gap Analysis}, \textbf{Real-Time Site Auditor}, \textbf{Backlink Analytics}, \textbf{SERP Rank Tracker}, \textbf{PPC Ad Research}, \textbf{Local SEO}, and \textbf{Report Builder}.}
+        \item {Integrated \textbf{Live Google Autocomplete API} for real-time search volume, query suggestions, keyword difficulty scoring, and CPC ad cost analysis.}
+        \item {Implemented multi-domain overlap matrix algorithms to identify Shared, Missing, Weak, and Untapped keywords and backlinks between competitor websites.}
+        \item {Built an automated real-time site auditor inspecting page HTML meta tags, Core Web Vitals, 404 broken links, and site speed with actionable optimization scores.}
+        \item {Designed a high-performance interactive 3D glassmorphic UI using \textbf{React.js}, \textbf{Vite}, \textbf{Chart.js}, \textbf{TailwindCSS}, and integrated \textbf{jsPDF} for white-label PDF report exports.}
+      \resumeItemListEnd
+
+    \resumeProject
+      {AI-Powered SEO Suite \& Tools Platform} %Project Name
+      {Built an all-in-one SEO platform with AI writing and crawling engines.} %Project Description
+      {11/2025 - 01/2026} %Event Dates
+      {Personal Project} %Project Type
+
+      \resumeItemListStart
+        \item {Developed a comprehensive SEO Suite featuring an \textbf{AI Blog Generator \& Content Optimizer}, an \textbf{SEO Audit Tool} (27K+ URL capacity), and a high-scale \textbf{SEO Spider}.}
+        \item {Integrated AI content generation capabilities to automatically write SEO-friendly articles and analyze/optimize existing blog content for keyword density and search relevance.}
+        \item {Engineered the high-performance SEO Spider using Cheerio and Playwright (stealth mode) to perform deep crawls on both static and JS-heavy dynamic websites.}
+        \item {Optimized Node.js backend scaling using custom V8 garbage collection and disk-based auto-save checkpointing to crawl thousands of pages without memory leaks.}
+        \item {Created a unified dashboard using Express.js and Vanilla JS to stream real-time logs, trace link relationships, and export comprehensive audit reports in CSV/Excel.}
+      \resumeItemListEnd
+    \resumeProject
+      {College Event Management Application} %Project Name
+      {Academic Project (Built a web-based Event Management Application.)} %Project Description
+      {01/2025 - 04/2025} %Event Dates
+      {Udaipur} %Location
+
+      \resumeItemListStart
+        \item {Tools \& technologies used: HTML, CSS, React.js, Node.js, Express.js, MySQL / MongoDB}
+        \item {Designed a scalable three-tier architecture consisting of the Presentation Layer, Business Logic Layer, and Database Layer.}
+        \item {Created UML diagrams including Use Case, Class, and Sequence diagrams to model system behavior and interactions.}
+        \item {Developed ER and DFD diagrams to define data flow and relationships between Admin, Users, and Events.}
+      \resumeItemListEnd
+    \vspace{-2.0mm}
+  \resumeSubHeadingListEnd
+\vspace{-5.5mm}
+
+
+
+%-----------Technical skills-----------------
+\section{\textbf{Technical Skills and Interests}}
+ \begin{itemize}[leftmargin=0.1in, label={}]
+    \small{\item{
+     \textbf{Technical Skills}{: JavaScript, React.js, Next.js, Node.js, Express.js, Vite, Chart.js, TailwindCSS, HTML5, CSS3, Python, Java, SQL, PostgreSQL, Supabase, Groq LLM, Shopify, PWA, Netlify, Git, GitHub, Playwright, Cheerio, Cloudinary API } \\
+     \textbf{Soft Skills}{: Problem-solving, teamwork, communication, time management, analytical thinking. } \\
+     \textbf{Field of Interest}{: Software Development, Full-Stack Web Development, SEO Engine Architecture, Artificial Intelligence. } \\
+     \textbf{Hobbies}{: Coding practice, reading tech blogs, playing cricket, exploring AI \& open-source tools. } \\
+    }}
+ \end{itemize}
+ \vspace{-16pt}
+
+
+
+%-----------Positions of Responsibility-----------------
+\section{\textbf{Positions of Responsibility}}
+\vspace{-0.4mm}
+\resumeSubHeadingListStart
+\resumePOR{Event Handler,} % Position
+    {Technical Fest} %Club,Event
+    {08/2023} %Tenure Period
+    -Managed technical event operations, coordinated with cross-functional teams, and ensured smooth execution of activities.
+\resumePOR{Participant,} % Position
+    {Code Camp} %Club,Event
+    {04/2024} %Tenure Period
+-Strengthened programming fundamentals and problem-solving skills through hands-on coding and collaborative learning.
+
+   
+\resumeSubHeadingListEnd
+\vspace{-5mm}
+
+
+
+
+
+
+%-----------Achievements-----------------
+\section{\textbf{Achievements}}
+\vspace{-0.4mm}
+\resumeSubHeadingListStart
+\resumePOR{Volunteer, National Service Scheme (NSS)
+} % Award
+    {Community engagement and teamwork} % Event
+    {2022} %Event Year
+    
+\resumePOR{College Joint Secretary (CJS)} % Award
+    {Student coordination, leadership, and execution of technical activities.} % Event 
+{2022-23} %Event Year
+\resumeSubHeadingListEnd
+\vspace{-5mm}
+\resumeSubHeadingListStart
+\resumePOR{TECH-TEAM CO-LEAD COLLEGE TECHFEST} % Award
+    {} % Event
+    {08/2023-08/2023} %Event Year
+\resumeSubHeadingListEnd
+\vspace{-6mm}
+
+
+%-------------------------------------------
+\end{document}

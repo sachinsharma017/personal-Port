@@ -126,21 +126,14 @@ export default function About() {
             variants={itemVariants}
             className="relative h-96 md:h-full min-h-96"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-accent/5 to-background rounded-2xl overflow-hidden">
-              {/* Decorative elements */}
-              <div className="absolute top-10 right-10 w-32 h-32 bg-accent/20 rounded-full blur-3xl" />
-              <div className="absolute bottom-20 left-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl" />
-
-              {/* Content */}
-              <div className="relative h-full flex flex-col items-center justify-center p-8 text-center">
-                <div className="text-6xl mb-4">🎨</div>
-                <h3 className="text-xl font-semibold text-foreground mb-2">
-                  Design & Development
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  Crafting elegant solutions with modern technologies
-                </p>
-              </div>
+            <div className="absolute inset-0 rounded-2xl overflow-hidden shadow-soft-lg">
+              <img
+                src="/developer-workspace.png"
+                alt="Sachin Sharma - Software Developer"
+                className="w-full h-full object-cover"
+              />
+              {/* Subtle gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/20 via-transparent to-transparent" />
             </div>
           </motion.div>
         </motion.div>

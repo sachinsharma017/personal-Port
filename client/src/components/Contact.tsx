@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Mail, Linkedin, Github, Twitter } from 'lucide-react';
+import { Mail, Linkedin, Github, Send, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 
 /**
  * Contact Section
  * Design: Ethereal Minimalism
+ * - Direct API background email delivery to sharma700sacjjj@gmail.com
  * - Contact form with validation
  * - Social media links
- * - Call-to-action with elegant design
  */
 
 export default function Contact() {
@@ -23,7 +23,9 @@ export default function Contact() {
     message: '',
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -33,14 +35,48 @@ export default function Contact() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, this would send data to a backend
-    setSubmitted(true);
-    setTimeout(() => {
-      setFormData({ name: '', email: '', message: '' });
-      setSubmitted(false);
-    }, 3000);
+    if (!formData.name || !formData.email || !formData.message) return;
+
+    setIsSubmitting(true);
+    setErrorMessage('');
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/sharma700sacjjj@gmail.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _subject: `🚀 New Portfolio Message from ${formData.name}`,
+          _template: 'table',
+          _captcha: 'false'
+        })
+      });
+
+      if (response.ok) {
+        setSubmitted(true);
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        throw new Error('Direct sending failed. Falling back to email app.');
+      }
+    } catch (err) {
+      // Fallback to mailto link
+      const subject = `Portfolio Contact from ${formData.name}`;
+      const body = `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`;
+      window.location.href = `mailto:sharma700sacjjj@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setSubmitted(true);
+    } finally {
+      setIsSubmitting(false);
+      setTimeout(() => {
+        setSubmitted(false);
+      }, 6000);
+    }
   };
 
   const containerVariants = {
@@ -64,10 +100,8 @@ export default function Contact() {
   };
 
   const socialLinks = [
-    { icon: Mail, href: 'mailto:hello@example.com', label: 'Email' },
-    { icon: Linkedin, href: '#', label: 'LinkedIn' },
-    { icon: Github, href: '#', label: 'GitHub' },
-    { icon: Twitter, href: '#', label: 'Twitter' },
+    { icon: Linkedin, href: 'https://www.linkedin.com/in/sachin-s-56371b27b/', label: 'LinkedIn' },
+    { icon: Github, href: 'https://github.com/sachinsharma017', label: 'GitHub' },
   ];
 
   return (
@@ -98,7 +132,7 @@ export default function Contact() {
             variants={itemVariants}
             className="text-body text-muted-foreground max-w-2xl mx-auto"
           >
-            Have a project in mind or want to collaborate? I'd love to hear from you. Reach out and let's discuss how I can help bring your ideas to life.
+            Have a project in mind or want to collaborate? Send a direct message below -- it will land right in Sachin's Gmail inbox (`sharma700sacjjj@gmail.com`).
           </motion.p>
         </motion.div>
 
@@ -130,6 +164,8 @@ export default function Contact() {
                   <motion.a
                     key={label}
                     href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-12 h-12 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-white transition-all duration-200"
                     whileHover={{ scale: 1.1 }}
                     whileTap={{ scale: 0.95 }}
@@ -145,13 +181,14 @@ export default function Contact() {
             <div className="space-y-4 pt-4 border-t border-border">
               <div>
                 <p className="text-xs font-semibold text-muted-foreground mb-1">
-                  Email
+                  Direct Email Notification
                 </p>
                 <a
-                  href="mailto:hello@example.com"
-                  className="text-foreground font-medium hover:text-primary transition-colors"
+                  href="mailto:sharma700sacjjj@gmail.com"
+                  className="text-foreground font-medium hover:text-primary transition-colors flex items-center gap-2"
                 >
-                  hello@example.com
+                  <Mail className="w-4 h-4 text-primary" />
+                  sharma700sacjjj@gmail.com
                 </a>
               </div>
               <div>
@@ -159,7 +196,7 @@ export default function Contact() {
                   Location
                 </p>
                 <p className="text-foreground font-medium">
-                  San Francisco, CA
+                  Jaipur, Rajasthan, India
                 </p>
               </div>
             </div>
@@ -168,86 +205,113 @@ export default function Contact() {
           {/* Right: Contact Form */}
           <motion.div
             variants={itemVariants}
-            className="bg-white rounded-xl p-8 md:p-10 shadow-soft"
+            className="bg-white dark:bg-card rounded-2xl p-8 md:p-10 shadow-soft border border-border"
           >
-            <form onSubmit={handleSubmit} className="space-y-6">
-              {/* Name Field */}
-              <div>
-                <label
-                  htmlFor="name"
-                  className="block text-sm font-semibold text-foreground mb-2"
-                >
-                  Your Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 border border-border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                  placeholder="John Doe"
-                />
-              </div>
-
-              {/* Email Field */}
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-semibold text-foreground mb-2"
-                >
-                  Your Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full px-4 py-3 border border-border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                  placeholder="john@example.com"
-                />
-              </div>
-
-              {/* Message Field */}
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-semibold text-foreground mb-2"
-                >
-                  Your Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={5}
-                  className="w-full px-4 py-3 border border-border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none"
-                  placeholder="Tell me about your project..."
-                />
-              </div>
-
-              {/* Submit Button */}
-              <motion.button
-                type="submit"
-                className={`w-full px-6 py-3 rounded-lg font-semibold transition-all duration-200 ${
-                  submitted
-                    ? 'bg-green-500 text-white'
-                    : 'bg-primary text-white hover:shadow-soft-lg'
-                }`}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+            {submitted ? (
+              <motion.div
+                className="text-center py-8 space-y-4"
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
               >
-                {submitted ? 'Message Sent! ✓' : 'Send Message'}
-              </motion.button>
-            </form>
+                <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-8 h-8" />
+                </div>
+                <h4 className="text-xl font-bold text-foreground">Message Sent Successfully!</h4>
+                <p className="text-sm text-muted-foreground max-w-sm mx-auto">
+                  Thank you! Your message has been sent directly to **sharma700sacjjj@gmail.com**. Sachin will reply to you shortly.
+                </p>
+              </motion.div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Name Field */}
+                <div>
+                  <label
+                    htmlFor="name"
+                    className="block text-sm font-semibold text-foreground mb-2"
+                  >
+                    Your Name
+                  </label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                    disabled={isSubmitting}
+                    className="w-full px-4 py-3 border border-border rounded-xl bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
+                    placeholder="John Doe"
+                  />
+                </div>
+
+                {/* Email Field */}
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-semibold text-foreground mb-2"
+                  >
+                    Your Email Address
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    disabled={isSubmitting}
+                    className="w-full px-4 py-3 border border-border rounded-lg bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all text-sm"
+                    placeholder="john@example.com"
+                  />
+                </div>
+
+                {/* Message Field */}
+                <div>
+                  <label
+                    htmlFor="message"
+                    className="block text-sm font-semibold text-foreground mb-2"
+                  >
+                    Your Message
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleChange}
+                    required
+                    disabled={isSubmitting}
+                    rows={5}
+                    className="w-full px-4 py-3 border border-border rounded-xl bg-background focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none text-sm"
+                    placeholder="Tell me about your project or inquiry..."
+                  />
+                </div>
+
+                {/* Submit Button */}
+                <motion.button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full px-6 py-3.5 bg-gradient-to-r from-primary via-indigo-600 to-purple-600 text-white font-semibold rounded-xl transition-all duration-200 hover:shadow-lg hover:shadow-primary/30 flex items-center justify-center gap-2 disabled:opacity-50"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      <span>Sending to Gmail...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      <span>Send Message Direct to Gmail</span>
+                    </>
+                  )}
+                </motion.button>
+              </form>
+            )}
           </motion.div>
         </motion.div>
       </div>
     </section>
   );
 }
+
